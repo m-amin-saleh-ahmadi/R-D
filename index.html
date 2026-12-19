@@ -101,7 +101,7 @@
 <div class="calc-field"><label for="p">Annual likelihood / probability (0–1)</label><input id="p" type="range" min="0" max="1" step=".01" value=".25"><output id="pv">0.25</output></div>
 <div class="calc-field"><label for="i">Hazard intensity score (0–1)</label><input id="i" type="range" min="0" max="1" step=".01" value=".7"><output id="iv">0.70</output></div>
 <div class="calc-field"><label for="e">Exposure score (0–1)</label><input id="e" type="range" min="0" max="1" step=".01" value=".6"><output id="ev">0.60</output></div>
-<div class="calc-field"><label for="v">Vulnerability score (0–1)</label><input id="v" type="range" min="0" max="1" step=".01" value=".65"><output id="vv">0.65</output></div>
+<div class="calc-field"><label for="v">Vulnerability score (0–1)</label><input id="v" type="range" min="0" max="1" step=".01" value=".65"><output id="vv">0.62</output></div>
 <div class="calc-field"><label for="c">Coping / adaptive capacity (0–1)</label><input id="c" type="range" min="0" max="1" step=".01" value=".35"><output id="cv">0.35</output></div>
 </div>
 <div class="resource-group"><h3>Multidomain vulnerability profile · normalized 0–1</h3><div class="calc-grid">
@@ -111,7 +111,7 @@
 <div class="calc-field"><label for="vecon">Economic vulnerability</label><input id="vecon" type="range" min="0" max="1" step=".01" value=".65"><output id="veconv">0.65</output></div>
 <div class="calc-field"><label for="vinfra">Critical-infrastructure vulnerability</label><input id="vinfra" type="range" min="0" max="1" step=".01" value=".70"><output id="vinfrav">0.70</output></div>
 </div><p class="method-note">The five domain scores are combined using an explicitly equal-weight arithmetic mean for this demonstration. Replace equal weights with justified expert/data-derived weights (e.g., AHP with consistency checks) before operational use; avoid double counting correlated indicators.</p></div>
-<div class="calc-result"><div style="font-size:12px;font-weight:800;color:#315b7e">SCREENING INDEX · 0–100</div><strong id="risk-score">4.44</strong><div id="risk-class" style="font-weight:750;color:#315b7e">Illustrative screening value</div><div style="height:9px;background:#d7e3eb;border-radius:9px;overflow:hidden;margin-top:12px"><div id="risk-bar" style="height:100%;width:4.44%;background:#2764a5"></div></div></div>
+<div class="calc-result"><div style="font-size:12px;font-weight:800;color:#315b7e">SCREENING INDEX · 0–100</div><strong id="risk-score">4.23</strong><div id="risk-class" style="font-weight:750;color:#315b7e">Illustrative screening value</div><div style="height:9px;background:#d7e3eb;border-radius:9px;overflow:hidden;margin-top:12px"><div id="risk-bar" style="height:100%;width:4.23%;background:#2764a5"></div></div></div>
 <p class="method-note"><b>Model:</b> S = 100 × P × I × E × V × (1 − C). P, I, E and C are normalized screening scores. V is the equal-weight mean of environmental, social, political/governance, economic and critical-infrastructure vulnerability scores. Inputs are not measured physical units. Do not interpret S as annual probability of loss, expected annual loss, fatalities, or monetary risk. The multiplicative structure is a simple prioritization heuristic; calibrate each variable and validate against event/loss data before operational use.</p>
 </div>
 <div class="resource-group"><h3>Established specialist modelling platforms</h3><div class="resource-grid">
