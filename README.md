@@ -34,3 +34,11 @@ Static HTML/CSS/JavaScript website. Vercel project: `masa-academic-web`. GitHub 
 ## Identity
 M.A.S.A. — Mohammad Amin Saleh Ahmadi  
 MSc in Natural Disasters Engineering — University of Tehran
+
+## Research lab updates (December 2026)
+
+- Expanded the DOI-linked scholarly library and clickable concept taxonomy; non-DOI methodological topics link to scholarly discovery pages rather than fabricated DOI identifiers.
+- Added live USGS earthquake GeoJSON, NASA GIBS satellite imagery and MODIS thermal-anomaly map overlays, with direct GloFAS, NASA FIRMS and GDACS operational map portals. These are observation/monitoring resources, not authoritative local hazard maps or emergency alerts.
+- Added original vector scientific infographics for cascading hazards, risk architecture, monitoring/data assimilation, probabilistic loss workflows and multidimensional risk governance.
+- Expanded deterministic calculators: Rational Method runoff, Manning open-channel flow, return-period exceedance, simplified infinite-slope factor of safety, single-event-class expected annual loss, and 3-criterion AHP consistency ratio. Assumptions and limitations are displayed with each model; these are educational tools and not certified design software.
+- Added profile links only where user-owned URLs are known. Instagram, Telegram, YouTube, X, Facebook and Threads are shown as pending exact URL confirmation.
