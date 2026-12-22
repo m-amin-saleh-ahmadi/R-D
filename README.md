@@ -1,44 +1,30 @@
-# M.A.S.A. — Academic Research & Engineering Portal
+# M.A.S.A. R&D — Engineering Intelligence
 
-Bilingual academic and professional website for Mohammad Amin Saleh Ahmadi.
-
-## Research domains
-- Natural Disasters Engineering and multi-hazard risk assessment
-- Hazard interactions, cascading and compound extremes
-- Disaster Risk Reduction, resilience engineering and critical infrastructure
-- Geospatial intelligence, GIS, remote sensing and earth observation
-- Probabilistic modelling, uncertainty quantification and physics-informed machine learning
-- Monitoring, data assimilation, early warning and decision-support systems
-- Environmental, social, governance, economic and infrastructure risk dimensions
-
-## Interactive features
-- Leaflet-based map with OpenStreetMap, NASA GIBS satellite imagery overlay, and USGS 24-hour earthquake GeoJSON feed.
-- Research library with DOI-linked peer-reviewed papers, a searchable literature list and clickable scientific vocabulary.
-- Original responsive SVG scientific infographics: hazard cascades, risk assessment architecture, and digital-twin/data-assimilation pipeline.
-- SI-unit engineering calculators: Rational Method runoff, Manning open-channel flow, return-period exceedance probability, and simplified infinite-slope factor of safety.
-- Curated AI assistants, open-model platforms, scientific indexes, international data providers, university departments, research centres and specialist modelling tools.
-- Verified public professional links: GitHub, LinkedIn, ResearchGate, Publons, Academia.edu, SlideShare and DRI Connect.
-
-## Scientific integrity and limitations
-The map displays public observation products and an earthquake event feed; it is not an authoritative local hazard map, forecast, or emergency warning system. NASA GIBS layer availability and USGS feed latency depend on upstream services.
-
-The engineering calculators implement published deterministic equations with visible units and assumptions. The Rational Method requires appropriate catchment assumptions; Manning assumes steady uniform flow; return-period probability assumes stationary independent annual exceedance; and the infinite-slope equation is a simplified analytical model. Outputs are not automatically design-certified and require engineering review, site-specific data, applicable codes, uncertainty analysis and independent validation.
-
-The separate multidomain screening index is an educational prioritization heuristic, not a calibrated risk or loss model. It must not be interpreted as expected annual loss, fatalities, or a probabilistic forecast.
-
-DOI links resolve to publisher or repository records; full-text availability depends on each source's licence. SVG diagrams are conceptual explanatory graphics, not empirical interaction networks.
+Static, bilingual (English/Persian) research workspace for multi-hazard risk assessment, resilience engineering, geospatial intelligence and engineering calculations.
 
 ## Deployment
-Static HTML/CSS/JavaScript website. Vercel project: `masa-academic-web`. GitHub source: `m-amin-saleh-ahmadi/masa-academic-website`, branch `main`.
+- GitHub Pages project site: https://m-amin-saleh-ahmadi.github.io/masa-academic-website/
+- Source branch: main
+- Entry point: index.html
+- Runtime: static HTML, CSS and JavaScript; no build step or server-side runtime is required.
+- External dependencies: Google Fonts, Leaflet 1.9.4, OpenStreetMap tiles, USGS GeoJSON feed and NASA GIBS WMS layers.
 
-## Identity
-M.A.S.A. — Mohammad Amin Saleh Ahmadi  
-MSc in Natural Disasters Engineering — University of Tehran
+## Included modules
+- Bilingual EN/FA interface and responsive layout
+- H × E × V × (1 − C) normalized screening index
+- Scenario loss and explicitly labelled single-point AAL approximation
+- 4R resilience summary and illustrative linear functionality-recovery AUC
+- Deterministic CBA: NPV, BCR and simple payback
+- Seeded Monte Carlo demonstration for hazard-intensity uncertainty
+- Rational method, Manning flow, infinite-slope screening, hydrostatic pressure, coating volume and return-period exceedance calculators
+- Leaflet map with USGS 24-hour earthquake feed and NASA GIBS optional layers
+- Open-source software catalogue and authoritative data gateways
 
-## Research lab updates (December 2026)
+## Scientific limitations
+These are research-screening demonstrations, not certified design software or calibrated hazard models. The risk index is a normalized screening construct, not an absolute probability. AAL requires integration over a complete loss-exceedance representation; a single scenario multiplied by its AEP is only a labelled approximation. The Monte Carlo example varies hazard intensity only. The 4R mean uses equal weights and recovery AUC assumes linear recovery. Engineering calculators use simplified equations and require independent validation against applicable standards, boundary conditions and project data.
 
-- Expanded the DOI-linked scholarly library and clickable concept taxonomy; non-DOI methodological topics link to scholarly discovery pages rather than fabricated DOI identifiers.
-- Added live USGS earthquake GeoJSON, NASA GIBS satellite imagery and MODIS thermal-anomaly map overlays, with direct GloFAS, NASA FIRMS and GDACS operational map portals. These are observation/monitoring resources, not authoritative local hazard maps or emergency alerts.
-- Added original vector scientific infographics for cascading hazards, risk architecture, monitoring/data assimilation, probabilistic loss workflows and multidimensional risk governance.
-- Expanded deterministic calculators: Rational Method runoff, Manning open-channel flow, return-period exceedance, simplified infinite-slope factor of safety, single-event-class expected annual loss, and 3-criterion AHP consistency ratio. Assumptions and limitations are displayed with each model; these are educational tools and not certified design software.
-- Added profile links only where user-owned URLs are known. Instagram, Telegram, YouTube, X, Facebook and Threads are shown as pending exact URL confirmation.
+## Reproducibility and governance
+For every research-grade module, record input dataset and licence, data timestamp, CRS and axis order, units, parameter source, model version, equations, assumptions, uncertainty treatment, random seed, validation dataset, test results and known limitations. Pin dependency versions before adding build tooling. Heavy Monte Carlo ensembles, PINN training and hydrodynamic simulations should run in a controlled research environment; publish validated outputs and provenance here.
+
+## Open-source policy
+The catalogue links to upstream projects. Listing a project does not mean it is bundled, installed, endorsed or executed by this static website. Review each project's current licence, maintenance status, compatibility and attribution requirements before integration.
