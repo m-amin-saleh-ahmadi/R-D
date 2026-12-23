@@ -1,6 +1,6 @@
-# M.A.S.A. Multi-Hazard Geospatial & 3D Engine
+# M.A.S.A. MHRE — Multi-Hazard Risk Engine
 
-Static GitHub Pages interface for multi-view spatial exploration.
+MHRE (Multi-Hazard Risk Engine) is a static GitHub Pages interface for multi-view geospatial exploration.
 
 ## Live interface
 https://m-amin-saleh-ahmadi.github.io/R-D/engine/
