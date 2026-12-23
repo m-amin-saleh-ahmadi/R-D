@@ -24,6 +24,22 @@ The initial browser workspace is implemented in `geospatial.html`. It uses MapLi
 | Charts | [Apache ECharts](https://github.com/apache/echarts) or [Plotly.js](https://github.com/plotly/plotly.js) | Time series, uncertainty bands, sensitivity and scenario comparisons | Select per visualization, avoid loading both globally |
 | Reproducible notebooks | [Jupyter](https://github.com/jupyter/notebook), [JupyterLite](https://github.com/jupyterlite/jupyterlite) | Publish reproducible demonstrations and teaching notebooks | Planned |
 
+## 2D / 3D mapping ecosystem and licensing distinction
+
+| Technology | Primary role | Classification | Appropriate use / boundary |
+|---|---|---|---|
+| [GeoLibre](https://github.com/opengeos/GeoLibre) | Integrated GIS workspace | Open-source project | Companion GIS and geospatial analysis; linked, not bundled as the full application |
+| [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) | WebGL vector maps | Open source (BSD-3-Clause) | Current browser map renderer; style, tiles and data services have separate terms |
+| [CesiumJS](https://github.com/CesiumGS/cesium) | 3D globe, terrain, 3D Tiles | Open source (Apache-2.0) | 3D globe and streamed geospatial scenes; hosted ion assets/services may have separate terms |
+| [Leaflet](https://github.com/Leaflet/Leaflet) | Lightweight 2D maps | Open source (BSD-2-Clause) | Efficient 2D maps and raster/vector overlays |
+| [OpenStreetMap](https://www.openstreetmap.org/) | Collaborative geographic dataset | Open data under ODbL | Data source, not a rendering library; attribution and ODbL obligations apply |
+| [Mapbox GL JS / Mapbox services](https://www.mapbox.com/) | Maps, styles, geocoding and hosted tiles | Proprietary service / licence terms | Optional provider adapter only; do not describe as open source or assume unrestricted use |
+| [Esri ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) | GIS web applications and 3D scenes | Proprietary SDK / service terms | Optional interoperability target; licensing, API keys, service terms and usage limits apply |
+| [Copernicus Data Space](https://dataspace.copernicus.eu/) | Sentinel and Earth-observation data access | Data platform / service, not a map library | Use STAC/API and product-specific terms; record collection, processing level, date and licence |
+| [OGC API / STAC](https://stacspec.org/) | Interoperable discovery and geospatial APIs | Open specifications | Prefer standards-based discovery and metadata exchange across providers |
+
+**Architecture rule:** separate the renderer, basemap/style, data provider, analysis library and hosted service. An open-source renderer does not make its tiles, imagery, geocoding or cloud service open or free. Do not mix Mapbox or Esri products into the open-source dependency list without clearly labelling their proprietary terms. For production, pin exact SDK versions and verify the current upstream licence and provider usage policy.
+
 ## Scientific data pipeline
 
 1. **Acquire:** record source URL, licence, access date, temporal coverage, spatial resolution, scale, CRS, units and version/hash.
