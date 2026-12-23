@@ -1,9 +1,9 @@
-# M.A.S.A. R&D — Engineering Intelligence
+# M.A.S.A. RD — Engineering Intelligence
 
 Static, bilingual (English/Persian) research workspace for multi-hazard risk assessment, resilience engineering, geospatial intelligence and engineering calculations.
 
 ## Deployment
-- GitHub Pages project site: https://m-amin-saleh-ahmadi.github.io/masa-academic-website/
+- GitHub Pages project site: https://m-amin-saleh-ahmadi.github.io/R-D/
 - Source branch: main
 - Entry point: index.html
 - Runtime: static HTML, CSS and JavaScript; no build step or server-side runtime is required.
@@ -16,7 +16,7 @@ Static, bilingual (English/Persian) research workspace for multi-hazard risk ass
 - 4R resilience summary and illustrative linear functionality-recovery AUC
 - Deterministic CBA: NPV, BCR and simple payback
 - Seeded Monte Carlo demonstration for hazard-intensity uncertainty
-- Rational method, Manning flow, infinite-slope screening, hydrostatic pressure, coating volume and return-period exceedance calculators
+- Rational method, Manning flow, infinite-slope screening, hydrostatic pressure and return-period exceedance calculators
 - Leaflet map with USGS 24-hour earthquake feed and NASA GIBS optional layers
 - Open-source software catalogue and authoritative data gateways
 
