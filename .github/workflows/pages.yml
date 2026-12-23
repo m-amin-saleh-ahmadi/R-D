@@ -1,4 +1,4 @@
-name: Deploy M.A.S.A. R&D to GitHub Pages
+name: Deploy M.A.S.A. RD to GitHub Pages
 
 on:
   push:
