@@ -1,4 +1,4 @@
-# M.A.S.A. R&D — Open-source geospatial technology architecture
+# M.A.S.A. RD — Open-source geospatial technology architecture
 
 ## Purpose and implementation boundary
 
@@ -8,7 +8,7 @@ The initial browser workspace is implemented in `geospatial.html`. It uses MapLi
 
 ## Recommended open-source stack
 
-| Layer | Project | Role in M.A.S.A. R&D | Integration status |
+| Layer | Project | Role in M.A.S.A. RD | Integration status |
 |---|---|---|---|
 | GIS desktop / browser workspace | [GeoLibre](https://github.com/opengeos/GeoLibre) | Full GIS companion for inspection, editing, cloud-native formats and advanced geoprocessing | Linked as companion; do not misrepresent it as embedded |
 | 2D vector map renderer | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) | Interactive maps, vector/raster overlays, feature selection | Implemented in `geospatial.html` |
