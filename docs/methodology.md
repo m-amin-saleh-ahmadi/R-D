@@ -38,11 +38,11 @@ Document intensity measure (IM), damage states (DS), parameter uncertainty, cali
 
 For a deterministic scenario, \(L_s=A\,DR\) is a simplified direct-loss estimate, where asset value \(A\) and damage ratio \(DR\) must be supported by evidence. It is not a complete annualized loss model.
 
-Research-grade expected annual loss is based on a complete event-rate or loss-exceedance representation, for example:
-\[
-EAL=\int_0^\infty L\,d\nu_L(L)
-\]
-where \(\nu_L\) is the annual exceedance-rate measure under the adopted event-set convention. State whether the curve is expressed as annual rate or annual probability; do not conflate them. Include tail treatment, secondary uncertainty, event dependence and portfolio aggregation.
+Research-grade expected annual loss is based on a complete event-rate or loss-exceedance representation. If \\(\\nu_L(\\ell)\\) is the annual frequency of loss exceedance above threshold \\(\\ell\\), then:
+\\[
+EAL=\\int_0^\\infty \\nu_L(\\ell)\\,d\\ell.
+\\]
+Equivalently, for an event-loss intensity measure \\(\\Lambda_L(d\\ell)\\), use \\(EAL=\\int_0^\\infty \\ell\\,\\Lambda_L(d\\ell)\\). State whether the curve is expressed as annual rate or annual probability; do not conflate them. Include tail treatment, secondary uncertainty, event dependence and portfolio aggregation.
 
 The browser demonstration's single-scenario loss multiplied by AEP is explicitly an approximation, not full EAL/AAL.
 
