@@ -38,10 +38,10 @@ if audit.modules != 15:
     fail(f"expected exactly 15 rendered modules, found {audit.modules}")
 if audit.formulas < 15:
     fail(f"expected at least 15 equation blocks, found {audit.formulas}")
-for required in ("Methods &amp; analytical choices", "Core relation / equation",
+for required in ("Methods & analytical choices", "Core relation / equation",
                  "Reproducible workflow", "Illustrative worked example",
-                 "Quality &amp; acceptance checks", "Validation strategy",
-                 "Limitations &amp; prohibited inference"):
+                 "Quality & acceptance checks", "Validation strategy",
+                 "Limitations & prohibited inference"):
     if required not in html:
         fail(f"missing required scientific section: {required}")
 for required in ("UNDRR", "IPCC", "OpenQuake", "CLIMADA", "Copernicus EMS"):
