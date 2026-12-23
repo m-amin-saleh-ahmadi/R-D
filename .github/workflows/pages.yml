@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate scientific framework
+        run: python3 tests/validate_framework.py
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
