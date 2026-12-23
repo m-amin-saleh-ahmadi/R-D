@@ -1,4 +1,4 @@
-# M.A.S.A. R&D — Poldokhtar MCDA / MOO Protocol
+# M.A.S.A. RD — Poldokhtar MCDA / MOO Protocol
 
 **Status:** research implementation specification; not a claim that source thesis datasets or expert matrices have been re-created.
 
