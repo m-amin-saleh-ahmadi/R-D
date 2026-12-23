@@ -21,6 +21,8 @@ Static, bilingual (English/Persian) research workspace for multi-hazard risk ass
 - Open-source software catalogue and authoritative data gateways
 
 ## Scientific documentation
+- [Interactive 15-module scientific framework](framework.html)
+- [Complete 15-module technical specification](docs/FRAMEWORK_15_MODULES.md)
 - [Integrated multi-hazard risk-to-action framework](docs/INTEGRATED_FRAMEWORK.md)
 - [Methodology and equation register](docs/methodology.md)
 - [MCDA / multi-objective optimization protocol](docs/mcdm-moo-protocol.md)
