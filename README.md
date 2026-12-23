@@ -20,6 +20,14 @@ Static, bilingual (English/Persian) research workspace for multi-hazard risk ass
 - Leaflet map with USGS 24-hour earthquake feed and NASA GIBS optional layers
 - Open-source software catalogue and authoritative data gateways
 
+## Scientific documentation
+- [Integrated multi-hazard risk-to-action framework](docs/INTEGRATED_FRAMEWORK.md)
+- [Methodology and equation register](docs/methodology.md)
+- [MCDA / multi-objective optimization protocol](docs/mcdm-moo-protocol.md)
+- [Open-source geospatial architecture](docs/OPEN_SOURCE_GEOSPATIAL_STACK.md)
+- [Multi-Hazard Risk Engine (MHRE)](engine/README.md)
+- [Poldokhtar research lab](poldokhtar-research-lab.html)
+
 ## Scientific limitations
 These are research-screening demonstrations, not certified design software or calibrated hazard models. The risk index is a normalized screening construct, not an absolute probability. AAL requires integration over a complete loss-exceedance representation; a single scenario multiplied by its AEP is only a labelled approximation. The Monte Carlo example varies hazard intensity only. The 4R mean uses equal weights and recovery AUC assumes linear recovery. Engineering calculators use simplified equations and require independent validation against applicable standards, boundary conditions and project data.
 
