@@ -130,7 +130,11 @@ The public site is a static GitHub Pages application. Browser-local processing c
 
 The R&D portal is for disaster risk, geospatial science, resilience engineering and decision support. Coating inspection, paint-system calculations and tank coating QA/QC belong to the separate QC project and must not be mixed into this site's calculators, taxonomy or navigation.
 
-## 11. Project naming
+## 11. Detailed module specification
+
+The complete interactive module catalogue and equations are published in [framework.html](../framework.html), with a source-controlled technical register in [FRAMEWORK_15_MODULES.md](FRAMEWORK_15_MODULES.md). The module catalogue is a research specification; it does not imply that every method is implemented, calibrated, validated or operational.
+
+## 12. Project naming
 
 - Repository slug: `R-D` (short, URL-safe GitHub repository identifier).
 - Public project label: `M.A.S.A. RD`.
