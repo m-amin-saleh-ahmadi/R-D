@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Validate scientific framework
-        run: python3 tests/validate_framework.py
+        run: |\n          python3 tests/validate_framework.py\n          python3 tests/validate_gis_lab.py
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
