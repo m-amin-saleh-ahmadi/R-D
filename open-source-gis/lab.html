@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive browser GIS lab demonstrating Leaflet, OpenLayers, MapLibre GL JS and CesiumJS with sample GeoJSON data.">
+<title>Interactive GIS Lab | M.A.S.A. R&D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#081522;--panel:#102438;--line:#29465c;--text:#eaf2f8;--muted:#a9bdcc;--accent:#79d5df;--green:#9ad9b6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c5266 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.65 "DM Sans",system-ui,sans-serif}.wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 52px}a{color:var(--accent)}.nav{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav a{text-decoration:none;font-size:12px}.eyebrow{font:700 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--accent)}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0}h2{font-size:20px;margin:26px 0 8px}p{color:var(--muted)}.panel{background:#102438eF;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:grid;gap:5px;min-width:200px;flex:1}label{font-size:11px;color:var(--muted)}select,button{background:#0b1b2b;color:var(--text);border:1px solid #54738a;border-radius:8px;padding:10px 12px;font:inherit}button{background:#145166;font-weight:800;cursor:pointer}button:focus,select:focus,a:focus{outline:2px solid var(--accent);outline-offset:2px}.map-shell{height:min(68vh,620px);min-height:360px;background:#dce7ed;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}#map{height:100%;width:100%;color:#152536}.status{font:11px "IBM Plex Mono",monospace;color:var(--green);margin-top:12px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.mini{background:#0c1e2d;border:1px solid var(--line);border-radius:12px;padding:14px}.mini b{color:var(--accent)}.mini p{font-size:12px;margin-bottom:0}.foot{font-size:11px;color:#91a9ba;margin-top:24px}.attribution{font-size:10px;color:var(--muted)}@media(max-width:600px){.map-shell{min-height:320px}.field{min-width:100%}}
+</style>
+</head>
+<body>
+<header class="nav"><strong style="color:var(--accent);letter-spacing:.12em">M.A.S.A. · GEOSPATIAL LAB</strong><nav><a href="./">Technology Atlas</a>　<a href="../">R&amp;D Home</a>　<a href="../../sites.html">Network Directory</a>　<a href="https://github.com/m-amin-saleh-ahmadi/R-D">GitHub Source ↗</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">BROWSER-BASED GIS ENGINE INTEGRATION</div>
+<h1>Interactive Geospatial Lab</h1>
+<p>Run a lightweight comparison of four browser-compatible mapping engines using one shared GeoJSON sample. This page loads the selected library on demand; it does not install desktop GIS applications or download complete software distributions.</p>
+<section class="panel">
+<div class="controls">
+<div class="field"><label for="engine">Map engine</label><select id="engine"><option value="leaflet">Leaflet · 2D</option><option value="openlayers">OpenLayers · 2D</option><option value="maplibre">MapLibre GL JS · WebGL 2D/3D</option><option value="cesium">CesiumJS · 3D globe</option></select></div>
+<button id="load" type="button">Load / switch engine</button>
+<button id="reset" type="button">Reset view</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">Ready. Select an engine and load the map.</div>
+</section>
+<div class="map-shell"><div id="map" role="region" aria-label="Interactive map canvas"></div></div>
+<p class="attribution">Map data and tiles: © OpenStreetMap contributors. MapLibre demo style: MapLibre demo tiles. External tile and CDN availability, usage policies and rate limits apply.</p>
+<h2>Shared sample dataset</h2>
+<p>The same three illustrative GeoJSON point features are passed to each engine. They are demonstration locations—not live events, hazard observations, exposure inventories or validated risk results.</p>
+<div class="grid">
+<div class="mini"><b>Tehran · sample point</b><p>35.6892° N, 51.3890° E · Synthetic demonstration feature.</p></div>
+<div class="mini"><b>Istanbul · sample point</b><p>41.0082° N, 28.9784° E · Synthetic demonstration feature.</p></div>
+<div class="mini"><b>Tokyo · sample point</b><p>35.6762° N, 139.6503° E · Synthetic demonstration feature.</p></div>
+</div>
+<h2>Integration boundaries</h2>
+<div class="grid">
+<div class="mini"><b>Browser libraries</b><p>Leaflet, OpenLayers, MapLibre GL JS and CesiumJS are loaded from version-pinned public CDNs when selected.</p></div>
+<div class="mini"><b>Desktop GIS</b><p>QGIS, GRASS GIS, SAGA GIS and desktop Rust/Python geospatial packages require separate installation or a hosted processing service; a static GitHub Pages site cannot install them on a visitor's device.</p></div>
+<div class="mini"><b>Next integration layer</b><p>GeoJSON is the shared interchange format here. Production workflows need defined APIs, CRS/axis-order rules, schemas, authentication, caching, provenance and server-side compute where required.</p></div>
+</div>
+<p class="foot">M.A.S.A. R&amp;D · Research demonstration · Validate external dependencies and licences before production use.</p>
+</main>
+<script>
+"use strict";
+const sample={type:"FeatureCollection",features:[
+ {type:"Feature",properties:{name:"Tehran",kind:"Illustrative sample"},geometry:{type:"Point",coordinates:[51.3890,35.6892]}},
+ {type:"Feature",properties:{name:"Istanbul",kind:"Illustrative sample"},geometry:{type:"Point",coordinates:[28.9784,41.0082]}},
+ {type:"Feature",properties:{name:"Tokyo",kind:"Illustrative sample"},geometry:{type:"Point",coordinates:[139.6503,35.6762]}}
+]};
+const versions={leaflet:"1.9.4",openlayers:"10.6.1",maplibre:"4.7.1",cesium:"1.124.0"};
+const loaded=new Set();let active=null;
+const status=document.getElementById("status"),mapNode=document.getElementById("map");
+function say(s){status.textContent=s}
+function addCss(href,id){if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href=href;document.head.appendChild(l)}}
+function addScript(src,id){return new Promise((resolve,reject)=>{if(loaded.has(id)){resolve();return}const old=document.getElementById(id);if(old){old.addEventListener("load",resolve,{once:true});old.addEventListener("error",reject,{once:true});return}const s=document.createElement("script");s.id=id;s.src=src;s.onload=()=>{loaded.add(id);resolve()};s.onerror=()=>reject(new Error("Could not load "+id+" from CDN"));document.head.appendChild(s)})}
+function clearMap(){if(active&&active.destroy){try{active.destroy()}catch(e){}}active=null;mapNode.innerHTML="";mapNode.className=""}
+async function loadLeaflet(){addCss("https://cdn.jsdelivr.net/npm/leaflet@"+versions.leaflet+"/dist/leaflet.css","leaflet-css");await addScript("https://cdn.jsdelivr.net/npm/leaflet@"+versions.leaflet+"/dist/leaflet.js","leaflet-js");const m=L.map(mapNode).setView([35.6892,51.3890],3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(m);sample.features.forEach(f=>L.circleMarker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{radius:8,color:"#0c6375",fillColor:"#5cddd0",fillOpacity:.9}).bindPopup(f.properties.name+" · "+f.properties.kind).addTo(m));active={destroy:()=>m.remove(),reset:()=>m.setView([35.6892,51.3890],3)}}
+async function loadOpenLayers(){addCss("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/ol.css","ol-css");const [Map,View,TileLayer,VectorLayer,OSM,VectorSource,GeoJSON,Style,Circle,Fill,Stroke]=await Promise.all([import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/Map.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/View.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/layer/Tile.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/layer/Vector.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/source/OSM.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/source/Vector.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/format/GeoJSON.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/style/Style.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/style/Circle.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/style/Fill.js"),import("https://cdn.jsdelivr.net/npm/ol@"+versions.openlayers+"/style/Stroke.js")]);const features=new GeoJSON.default().readFeatures(sample,{featureProjection:"EPSG:3857"});const vector=new VectorLayer.default({source:new VectorSource.default({features}),style:new Style.default({image:new Circle.default({radius:8,fill:new Fill.default({color:"#5cddd0"}),stroke:new Stroke.default({color:"#0c6375",width:2})})})});const view=new View.default({center:[5728000,4260000],zoom:3});const map=new Map.default({target:mapNode,layers:[new TileLayer.default({source:new OSM.default()}),vector],view});active={destroy:()=>map.setTarget(undefined),reset:()=>view.animate({center:[5728000,4260000],zoom:3,duration:250})}}
+async function loadMapLibre(){addCss("https://unpkg.com/maplibre-gl@"+versions.maplibre+"/dist/maplibre-gl.css","maplibre-css");await addScript("https://unpkg.com/maplibre-gl@"+versions.maplibre+"/dist/maplibre-gl.js","maplibre-js");const m=new maplibregl.Map({container:mapNode,style:"https://demotiles.maplibre.org/style.json",center:[51.3890,35.6892],zoom:2.4});m.addControl(new maplibregl.NavigationControl(),"top-right");m.on("load",()=>{m.addSource("sample-points",{type:"geojson",data:sample});m.addLayer({id:"sample-points-circle",type:"circle",source:"sample-points",paint:{"circle-radius":8,"circle-color":"#5cddd0","circle-stroke-color":"#0c6375","circle-stroke-width":2}});m.on("click","sample-points-circle",e=>{const p=e.features[0].properties;new maplibregl.Popup().setLngLat(e.lngLat).setText(p.name+" · "+p.kind).addTo(m)});m.on("mouseenter","sample-points-circle",()=>m.getCanvas().style.cursor="pointer");m.on("mouseleave","sample-points-circle",()=>m.getCanvas().style.cursor="")});active={destroy:()=>m.remove(),reset:()=>m.flyTo({center:[51.3890,35.6892],zoom:2.4})}}
+async function loadCesium(){window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@"+versions.cesium+"/Build/Cesium/";addCss(window.CESIUM_BASE_URL+"Widgets/widgets.css","cesium-css");await addScript(window.CESIUM_BASE_URL+"Cesium.js","cesium-js");const c=new Cesium.Viewer(mapNode,{imageryProvider:new Cesium.UrlTemplateImageryProvider({url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",credit:"© OpenStreetMap contributors"}),terrainProvider:new Cesium.EllipsoidTerrainProvider(),baseLayerPicker:false,geocoder:false,animation:false,timeline:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:true,selectionIndicator:true});sample.features.forEach(f=>c.entities.add({name:f.properties.name,description:f.properties.kind,position:Cesium.Cartesian3.fromDegrees(f.geometry.coordinates[0],f.geometry.coordinates[1],0),point:{pixelSize:10,color:Cesium.Color.fromCssColorString("#5cddd0"),outlineColor:Cesium.Color.fromCssColorString("#0c6375"),outlineWidth:2}}));c.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(75,35,18000000),duration:0.6});active={destroy:()=>c.destroy(),reset:()=>c.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(75,35,18000000),duration:.5})}}
+async function switchEngine(){const name=document.getElementById("engine").value;clearMap();say("Loading "+name+" "+versions[name]+"…");try{if(name==="leaflet")await loadLeaflet();if(name==="openlayers")await loadOpenLayers();if(name==="maplibre")await loadMapLibre();if(name==="cesium")await loadCesium();say("Ready: "+name+" "+versions[name]+" loaded. Three illustrative GeoJSON features displayed.")}catch(e){clearMap();say("Load failed: "+e.message+". Check CDN access, browser network policy and console errors.");console.error(e)}}
+document.getElementById("load").addEventListener("click",switchEngine);document.getElementById("reset").addEventListener("click",()=>{if(active&&active.reset)active.reset();else say("Load a map engine first.")});document.getElementById("engine").addEventListener("change",()=>say("Engine selected. Press Load / switch engine."));switchEngine();
+</script>
+</body></html>
