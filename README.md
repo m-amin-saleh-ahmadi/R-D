@@ -26,7 +26,7 @@ Static, bilingual (English/Persian) research workspace for multi-hazard risk ass
 - [Integrated multi-hazard risk-to-action framework](docs/INTEGRATED_FRAMEWORK.md)
 - [Methodology and equation register](docs/methodology.md)
 - [MCDA / multi-objective optimization protocol](docs/mcdm-moo-protocol.md)
-- [Open-source geospatial architecture](docs/OPEN_SOURCE_GEOSPATIAL_STACK.md)
+- [Interactive GIS Lab](open-source-gis/lab.html) — on-demand Leaflet, OpenLayers, MapLibre GL JS and CesiumJS comparison using a shared illustrative GeoJSON sample.\n- [Open-source geospatial architecture](docs/OPEN_SOURCE_GEOSPATIAL_STACK.md)
 - [Multi-Hazard Risk Engine (MHRE)](engine/README.md)
 - [Poldokhtar research lab](poldokhtar-research-lab.html)
 
