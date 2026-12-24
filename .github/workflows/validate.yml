@@ -1,0 +1,25 @@
+name: R-D pull request validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rd-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate scientific framework and browser GIS lab
+        run: |
+          python3 tests/validate_framework.py
+          python3 tests/validate_gis_lab.py
