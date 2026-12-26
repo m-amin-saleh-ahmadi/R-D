@@ -18,11 +18,15 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#graphOut table tr').count(),6);
    }else{
     await page.waitForSelector('#calcSelect');
+    await page.waitForTimeout(250);
+    assert.deepEqual(errors,[],'JavaScript errors during page initialization: '+errors.join(' | '));
+    assert.equal(await page.locator('#runAHP').count(),1,'AHP control missing');
     await page.locator('#runCalc').click();
     const calcText=await page.locator('#calcResult').innerText();
     assert.ok(!calcText.includes('Input error'),'Calculator rejected valid demonstration inputs: '+calcText);
     await page.locator('#runTopsis').click();
     await page.locator('#runAHP').click();
+    await page.waitForFunction(()=>document.querySelector('#ahpResult')?.textContent.includes('CR'));
     assert.match(await page.locator('#ahpResult').innerText(),/CR/);
     await page.locator('#runEntropy').click();
     assert.match(await page.locator('#entropyResult').innerText(),/Normalized weights/);
