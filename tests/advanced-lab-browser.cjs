@@ -19,6 +19,8 @@ const assert = require('node:assert/strict');
    }else{
     await page.waitForSelector('#calcSelect');
     await page.waitForTimeout(250);
+    const inlineScripts=await page.locator('script:not([src])').allTextContents();
+    inlineScripts.forEach((source,i)=>{try{new Function(source)}catch(e){errors.push('Inline script '+i+': '+e.stack)}});
     assert.deepEqual(errors,[],'JavaScript errors during page initialization: '+errors.join(' | '));
     assert.equal(await page.locator('#runAHP').count(),1,'AHP control missing');
     await page.locator('#runCalc').click();
