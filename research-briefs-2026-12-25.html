@@ -44,9 +44,9 @@ footer{margin-top:38px;padding:22px 0 36px;border-top:1px solid var(--line);colo
 <body>
 <header>
 <div class="kicker">M.A.S.A. · RESEARCH & DEVELOPMENT · EVIDENCE BRIEF 2026-12-25</div>
-<h1>Physics-Anchored Neural Operators for Flood Inundation — and Funded PhD Opportunities</h1>
+<h1>Flood Forecasting, Neural Operators & Funded PhD Opportunities in the US, Australia and New Zealand</h1>
 <p>A source-checked technical note on fast surrogate modelling of shallow-water dynamics, uncertainty-aware urban flood forecasting, and selected fully funded doctoral projects for October 2027 entry.</p>
-<div class="meta"><span>Evidence checked: 25 Dec 2026</span><span>Research article · peer-reviewed</span><span>Doctoral opportunities · official university pages</span><span>English</span></div>
+<div class="meta"><span>Evidence checked: 27 Dec 2026</span><span>Research article · peer-reviewed</span><span>Doctoral opportunities · official university pages</span><span>English</span></div>
 </header>
 <main>
 <nav aria-label="Page navigation">
@@ -103,57 +103,76 @@ footer{margin-top:38px;padding:22px 0 36px;border-top:1px solid var(--line);colo
 </div>
 <div class="note"><strong>Limitations:</strong> the paper evaluates emulation of numerical-solver outputs. This does not by itself establish accuracy against independent field observations, operational warning skill, or reliable extrapolation to unseen catchments. A production workflow still needs independent event validation, input-data QA, uncertainty calibration and human oversight.</div>
 </section>
+<section id="flood-forecasting">
+<h2>3. Flood forecasting: data assimilation and machine-learning post-processing</h2>
+<p><strong>Gabbardo dos Reis et al. (2026), Journal of Hydrology, Volume 680, Part A, Article 136402.</strong> <a href="https://doi.org/10.1016/j.jhydrol.2026.136402" target="_blank" rel="noopener">DOI: 10.1016/j.jhydrol.2026.136402</a></p>
+<figure class="panel"><img src="assets/flood-da-ml-workflow.svg" alt="Workflow linking GR5H-RI forecasts, data assimilation, Random Forest or MLP post-processing, 3 to 24 hour forecast leads and independent evaluation." style="width:100%;height:auto"><figcaption class="small">Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on the cited article; CC BY 4.0.</figcaption></figure>
+<p>The study evaluates hourly GR5H-RI streamflow forecasts across 687 catchments in metropolitan France. Three forecasting configurations differ in calibration strategy and use of data assimilation. Random Forest and Multilayer Perceptron models post-process forecasts at 3, 6, 12 and 24-hour lead times. Evaluation uses continuous skill metrics relative to persistence and threshold-based flood-event detection metrics.</p>
+<div class="callout"><strong>Quantitative result:</strong> in the highest-skill setup, median persistence score at a 3-hour lead increased from 0.33 to 0.54; 89.7% of catchments improved. The largest gains occurred without data assimilation, indicating partial compensation—not replacement—of state updating.</div>
+<p><strong>Interpretation:</strong> keep hydrological simulation, state updating, ML residual correction and flood-event detection as separate testable stages. A gain in continuous forecast skill does not automatically establish better warning performance.</p>
+<p><strong>Limitations:</strong> the evaluation is specific to the GR5H-RI chain and metropolitan-France catchments; data are available on request. Observed precipitation is used in the experimental design, so meteorological forcing uncertainty is not fully represented. Transfer to other hydroclimatic regimes requires independent validation.</p>
+</section>
 <section id="phd">
-<h2>3. Funded PhD opportunities — October 2027 entry</h2>
-<p>These are official Loughborough University listings checked on 25 December 2026. Funding is competitive; international eligibility and the fee-waiver allocation differ by studentship. Meeting minimum academic requirements does not guarantee selection.</p>
+<h2>4. Funded PhD opportunities — United States, Australia and New Zealand only</h2>
+<p>Country filter applied: only universities in the United States, Australia and New Zealand are listed. Eligibility is not inferred from a search result; each project is labelled as explicitly international, unclear, or an unverified lead.</p>
 <div class="grid">
 <article class="card">
-<span class="tag">CENTA · DEADLINE 6 JAN 2027</span>
-<h3>Optimising Nature-Based Interventions for Flood and Drought Risk Reduction</h3>
-<p><strong>Reference:</strong> CENTA2027-LU10 · <strong>Start:</strong> October 2027 · <strong>Duration:</strong> 3.5 years full-time.</p>
-<p>Field monitoring, physical modelling and numerical modelling of woody-material interventions to increase flood-water storage, reduce downstream flood risk and support groundwater recharge under current and future climates.</p>
-<p><strong>Funding:</strong> £21,805 annual tax-free stipend (2026/27 rate), tuition fees at UK rate and £8,000 Research Training Support Grant. The official page states that excellent international applicants, including EU applicants, may apply; a fee waiver covers the Home/International fee difference for one successful candidate.</p>
-<p><a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/optimising-nature-based-interventions/" target="_blank" rel="noopener">Official project and application information ↗</a></p>
+<span class="tag">AUSTRALIA · UQ · EOI 12 JAN 2027</span>
+<h3>Local drivers of mesoscale modification of rainfall across Australia's major cities</h3>
+<p><strong>Supervisor:</strong> Dr Jessica Eisma, School of Civil Engineering.</p>
+<p>Urban form, large meteorological datasets, machine learning and possible WRF/TUFLOW modelling for urban rainfall modification and localized flooding.</p>
+<p><strong>Funding:</strong> AUD 40,600 per annum tax-free (2027 rate), indexed annually, plus tuition fees covered.</p>
+<p><strong>International eligibility:</strong> not explicitly stated on the project page; ask the supervisor before treating as eligible.</p>
+<p><a href="https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/local-drivers-mesoscale-modification-rainfall-across-australias-major-cities" target="_blank" rel="noopener">Official project page ↗</a> · Contact: <a href="mailto:j.eisma@uq.edu.au">j.eisma@uq.edu.au</a></p>
 </article>
 <article class="card">
-<span class="tag">i-RISK · DEADLINE 13 JAN 2027</span>
-<h3>Uncertainty Propagation in Urban Flood Forecasting and Impact Assessment</h3>
-<p><strong>Reference:</strong> IRISK-27-LU16 · <strong>Start:</strong> October 2027 · <strong>Duration:</strong> 3.5 years full-time.</p>
-<p>GPU-accelerated HiPIMS simulations across rainfall and drainage scenarios; calibration of flood and road-disruption probabilities using observations; independent-event testing; and assessment of physics-informed AI for faster forecasting.</p>
-<p><strong>Funding:</strong> £21,805 annual tax-free stipend (2026/27 rate) plus UK-rate tuition. International candidates may receive a full fee waiver, but UKRI rules cap international awards at 30% of studentships funded by this grant.</p>
-<p><a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/uncertainty-propagation-urban-flood/" target="_blank" rel="noopener">Official project and application information ↗</a></p>
+<span class="tag">AUSTRALIA · ARC TRAINING CENTRE · EOI 11 JAN 2027</span>
+<h3>Climate-Resilient Water PhD projects</h3>
+<p>Current projects at UQ, Griffith and UTS include collaborative climate-resilient water management and advanced stormwater monitoring/control.</p>
+<p><strong>Funding:</strong> university scholarship plus AUD 15,000/year top-up for 3 years, or Centre scholarship starting at AUD 41,500/year for 3.5 years plus AUD 5,000/year top-up for 3 years. Tuition and OSHC for international applicants are stated by the Centre.</p>
+<p><strong>International eligibility:</strong> international applicants are explicitly addressed; confirm project-specific entry conditions and English requirements.</p>
+<p><a href="https://climateresilientwater.org/phd-scholarships/" target="_blank" rel="noopener">Official Centre opportunity list ↗</a> · Contact: <a href="mailto:climateresilientwater@uq.edu.au">climateresilientwater@uq.edu.au</a></p>
 </article>
 <article class="card">
-<span class="tag">i-RISK · DEADLINE 13 JAN 2027</span>
-<h3>Trustworthy Agentic AI for Personalised Surface-Water Flood Warning and Emergency Decision Support</h3>
-<p><strong>Reference:</strong> IRISK-27-LU09 · <strong>Start:</strong> October 2027 · <strong>Duration:</strong> 3.5 years full-time.</p>
-<p>Development of an AI Flood Mediator combining probabilistic HiPIMS forecasts with structured knowledge of flood impacts, human responses and emergency actions. The project includes uncertainty-aware guidance, traceability to model predictions and human-in-the-loop oversight.</p>
-<p><strong>Funding:</strong> £21,805 annual tax-free stipend (2026/27 rate) plus UK-rate tuition. International fee waivers are possible, subject to the 30% international-award cap across the relevant UKRI grant.</p>
-<p><a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/trustworthy-agentic-ai/" target="_blank" rel="noopener">Official project and application information ↗</a></p>
+<span class="tag">NEW ZEALAND · CANTERBURY · DEADLINE 11 JAN 2027</span>
+<h3>Quantifying erosion and sedimentation during high-intensity rainfall</h3>
+<p>Field mapping, sediment monitoring, hydrology, GIS and erosion/sediment-fate modelling in Whakaraupō | Lyttelton Harbour.</p>
+<p><strong>Funding:</strong> NZD 35,000 annual stipend for 3 years plus fees paid for 3 years. Start April/May 2027.</p>
+<p><strong>International eligibility:</strong> explicitly open to domestic and international candidates; international students moving to New Zealand pay domestic tuition fees. Application requires CV, transcripts, a one-page cover letter and two academic references.</p>
+<p><a href="https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/quantifying-erosion-and-sedimentation-rates-during-high-intensit" target="_blank" rel="noopener">Official University of Canterbury page ↗</a> · Contact: <a href="mailto:katherine.yates@canterbury.ac.nz">katherine.yates@canterbury.ac.nz</a></p>
 </article>
 <article class="card">
-<span class="tag">CENTA · DEADLINE 6 JAN 2027</span>
-<h3>Low-Cost Monitoring of Dynamic River Channels to Improve Flood and Drought Forecasting</h3>
-<p><strong>Reference:</strong> CENTA2027-LU08 · <strong>Start:</strong> October 2027 · <strong>Duration:</strong> 3.5 years full-time.</p>
-<p>Low-cost continuous sensing and numerical modelling to quantify how erosion and deposition alter river-channel geometry and introduce error into flood and drought forecasts.</p>
-<p>The official listing describes a £21,805 annual tax-free stipend, UK-rate tuition and £8,000 Research Training Support Grant, with a fee waiver for the Home/International fee difference for one successful international candidate.</p>
-<p><a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/low-cost-monitoring-dynamic-river/" target="_blank" rel="noopener">Official project and application information ↗</a></p>
+<span class="tag">NEW ZEALAND · CANTERBURY · ROLLING</span>
+<h3>Dependency-Informed Criticality of Critical Infrastructure and Services</h3>
+<p>Infrastructure dependencies across transport, electricity, telecommunications and water; natural-hazard disruption, recovery, GIS, network modelling and computational simulation.</p>
+<p><strong>Funding:</strong> 3.5-year scholarship, NZD 35,000/year tax-free stipend, university fees paid and research travel support.</p>
+<p><strong>International eligibility:</strong> not explicitly stated on the project page; confirm with the primary supervisor.</p>
+<p><a href="https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/dependency-informed-criticality-of-critical-infrastructure-and-s" target="_blank" rel="noopener">Official project page ↗</a> · Contact: <a href="mailto:y.wang@canterbury.ac.nz">y.wang@canterbury.ac.nz</a></p>
+</article>
+<article class="card">
+<span class="tag">UNITED STATES · UNVERIFIED LEAD</span>
+<h3>AI and remote sensing for water resources — Marquette University</h3>
+<p>A third-party listing describes two fully funded graduate research assistantships for Summer/Fall 2027. The university confirms the relevant hydrology group and faculty research in stormwater, remote sensing and machine learning, but the exact stipend, tuition package and international eligibility are not confirmed on an official position page.</p>
+<p><strong>Status:</strong> lead only; do not treat as a confirmed open funded PhD until the department confirms details.</p>
+<p><a href="https://www.egu.eu/jobs/8881/" target="_blank" rel="noopener">Third-party listing ↗</a> · <a href="https://www.marquette.edu/civil-construction-environmental-engineering/directory/walter-mcdonald.php" target="_blank" rel="noopener">Official faculty profile ↗</a> · Contact: <a href="mailto:walter.mcdonald@marquette.edu">walter.mcdonald@marquette.edu</a></p>
 </article>
 </div>
-<div class="note"><strong>Application preparation:</strong> the i-Risk projects require a two-page personal statement with a research-interest section and short competency responses, plus CV and academic records; IELTS/TOEFL may be required. Confirm the current application checklist and country-equivalence criteria directly on each official page before submitting.</div>
+<div class="note"><strong>Editorial restriction:</strong> UK and all other non-allowlisted countries have been removed from this opportunity digest. The Marquette item is clearly labelled as an unverified lead, not a confirmed funded position. Funding, international fee treatment and deadlines must be reconfirmed before application.</div>
 </section>
 <section id="sources">
-<h2>4. Primary sources and provenance</h2>
-<ol class="refs">
-<li>Behroozi, A., Lawson, K. & Shen, C. (2026). <em>Physically anchored multi-resolution neural operator framework for flood inundation prediction</em>. Hydrology and Earth System Sciences, 30, 7345–7375. <a href="https://doi.org/10.5194/hess-30-7345-2026" target="_blank" rel="noopener">https://doi.org/10.5194/hess-30-7345-2026</a>. Open-access licence: CC BY 4.0.</li>
-<li>Loughborough University. <em>Optimising Nature-Based Interventions for Flood and Drought Risk Reduction</em>. <a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/optimising-nature-based-interventions/" target="_blank" rel="noopener">Official page</a>. Checked 25 Dec 2026.</li>
-<li>Loughborough University. <em>Uncertainty Propagation in Urban Flood Forecasting and Impact Assessment</em>. <a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/uncertainty-propagation-urban-flood/" target="_blank" rel="noopener">Official page</a>. Checked 25 Dec 2026.</li>
-<li>Loughborough University. <em>Trustworthy Agentic AI for Personalised Surface-Water Flood Warning and Emergency Decision Support</em>. <a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/trustworthy-agentic-ai/" target="_blank" rel="noopener">Official page</a>. Checked 25 Dec 2026.</li>
-<li>Loughborough University. <em>Low-Cost Monitoring of Dynamic River Channels to Improve Flood and Drought Forecasting</em>. <a href="https://www.lboro.ac.uk/study/postgraduate/research-degrees/phd-opportunities/low-cost-monitoring-dynamic-river/" target="_blank" rel="noopener">Official page</a>. Checked 25 Dec 2026.</li>
+<h2>5. Primary sources and provenance</h2>
+<ol class="sources">
+<li>Behr et al. (2026). <em>Physically anchored multi-resolution neural operator framework for flood inundation prediction.</em> Hydrology and Earth System Sciences. <a href="https://doi.org/10.5194/hess-30-7345-2026" target="_blank" rel="noopener">DOI and open-access article</a>. CC BY 4.0.</li>
+<li>Gabbardo dos Reis et al. (2026). <em>Improving flood forecasts: the combined impact of data assimilation and machine learning post-processing.</em> Journal of Hydrology, 680(A), 136402. <a href="https://doi.org/10.1016/j.jhydrol.2026.136402" target="_blank" rel="noopener">DOI</a>.</li>
+<li>Modarres et al. (2026). <em>A knowledge-based decision support framework for multi-hazard and cascading NaTech risk assessment: Systematic review and multi-criteria evaluation.</em> International Journal of Disaster Risk Reduction, 144, 106402. <a href="https://doi.org/10.1016/j.ijdrr.2026.106402" target="_blank" rel="noopener">DOI</a>.</li>
+<li>The University of Queensland. <em>Local drivers of mesoscale modification of rainfall across Australia's major cities.</em> <a href="https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/local-drivers-mesoscale-modification-rainfall-across-australias-major-cities" target="_blank" rel="noopener">Official project page</a>. Checked 27 Dec 2026.</li>
+<li>ARC Training Centre for Climate-Resilient Water. <em>PhD Scholarships and current opportunities.</em> <a href="https://climateresilientwater.org/phd-scholarships/" target="_blank" rel="noopener">Official centre page</a>. Checked 27 Dec 2026.</li>
+<li>University of Canterbury. <em>Quantifying erosion and sedimentation rates during high intensity rainfall events.</em> <a href="https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/quantifying-erosion-and-sedimentation-rates-during-high-intensit" target="_blank" rel="noopener">Official project page</a>. Checked 27 Dec 2026.</li>
+<li>University of Canterbury. <em>Dependency-Informed Criticality of Critical Infrastructure and Services.</em> <a href="https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/dependency-informed-criticality-of-critical-infrastructure-and-s" target="_blank" rel="noopener">Official project page</a>. Checked 27 Dec 2026.</li>
+<li>Marquette University. <em>Walter McDonald — Water Resources.</em> <a href="https://www.marquette.edu/civil-construction-environmental-engineering/directory/walter-mcdonald.php" target="_blank" rel="noopener">Official faculty profile</a>. The advertised assistantship lead is third-party and remains unverified.</li>
 </ol>
-<p class="small">Editorial note: descriptions are original summaries, not reproductions of source text. Funding amounts and eligibility are subject to official university and UKRI terms and may change. Recheck deadlines, country equivalencies and international fee-waiver conditions before application.</p>
+<p class="small">Editorial note: descriptions are original summaries, not reproductions of source text. Funding amounts and eligibility are subject to official university terms and may change. The geographic allowlist for academic opportunities is United States, Australia and New Zealand only. Recheck all deadlines and international eligibility before applying.</p>
 </section>
-<footer>© M.A.S.A. Research & Development · Evidence brief · Last source check: 25 December 2026 · <a href="index.html">Return to R&D home</a></footer>
-</main>
+<footer>© M.A.S.A. Research & Development · Evidence brief · Last source check: 27 December 2026 · <a href="index.html">Return to R&D home</a></footer></main>
 </body>
 </html>
