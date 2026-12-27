@@ -24,4 +24,5 @@ const cards=[...document.querySelectorAll('.module')],search=document.getElement
 function filter(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!c.dataset.search.includes(q)));const shown=cards.filter(c=>!c.classList.contains('hidden'));if(sort.value==='desc')shown.reverse().forEach(c=>c.parentNode.appendChild(c));else cards.forEach(c=>c.parentNode.appendChild(c));count.textContent=shown.length+' / 15 modules';}
 search.addEventListener('input',filter);sort.addEventListener('change',filter);
 </script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
+<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-domain-explorer.js" defer></script>
 </body></html>
