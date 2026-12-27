@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('dynamic-lab.html','utf8');
+assert.match(html,/id="share"/,'R&D dataset sharing control missing');
+assert.match(html,/masa-federation-bridge\.js/,'R&D dataset explorer does not load federation bridge');
+assert.match(html,/sourceData=d/,'R&D dataset source snapshot is not retained');
+assert.match(html,/masa:result-ready/,'R&D result-ready event missing');
+assert.match(html,/source_site:'rd'/,'R&D source identity missing');
+assert.match(html,/validation_status:'pending'/,'R&D imports must remain pending review');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.ok(scripts.length,'R&D inline workbench script missing');
+scripts.forEach((m,i)=>new vm.Script(m[1],{filename:'dynamic-lab-inline-'+i+'.js'}));
+console.log('R&D federation exchange validation passed: local GeoJSON/CSV share, explicit confirmation handoff and JavaScript syntax.');
