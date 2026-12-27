@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate local Singularity result exchange
+        run: node tests/federation-exchange.test.cjs
       - name: Validate scientific framework and browser GIS lab
         run: |
           python3 tests/validate_framework.py
