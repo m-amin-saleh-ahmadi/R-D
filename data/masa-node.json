@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "node_id": "rd",
+  "kind": "specialist-site",
+  "repository": "m-amin-saleh-ahmadi/R-D",
+  "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+  "parent": "research-domain",
+  "domain": "research-and-systems-science",
+  "scope": "Hazard science, hydrology, GIS/EO, computational methods, geospatial intelligence and reproducible research.",
+  "non_scope": [
+    "Certified structural or geotechnical design",
+    "Industrial coating inspection records",
+    "Official examination authority"
+  ],
+  "capabilities": [
+    "multi-hazard research framework",
+    "hydrology and flood modelling",
+    "GIS and Earth observation",
+    "spatial data harmonisation",
+    "statistical and probabilistic methods",
+    "reproducible computational experiments",
+    "model validation and uncertainty documentation"
+  ],
+  "children": [
+    "hazard-science",
+    "hydrology",
+    "geospatial-intelligence",
+    "earth-observation",
+    "computational-methods",
+    "validation-and-reproducibility"
+  ],
+  "inputs": [
+    "AOI and GeoJSON",
+    "raster/vector datasets with CRS",
+    "rainfall, hydrology and event catalogues",
+    "satellite and Earth-observation products",
+    "documented model parameters",
+    "sanitised observations from specialist nodes"
+  ],
+  "outputs": [
+    "versioned geospatial layers",
+    "hazard and exposure indicators",
+    "hydrological and spatial model outputs",
+    "uncertainty and validation records",
+    "reproducible research manifests"
+  ],
+  "lateral_routes": [
+    {
+      "target": "risk",
+      "rationale": "hazard evidence and model validation",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "mhrp",
+      "rationale": "geospatial evidence and impact research",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "qc",
+      "rationale": "materials and exposure research",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "cee",
+      "rationale": "civil engineering methods and worked educational examples",
+      "mode": "curated-reference-or-reviewed-handoff"
+    }
+  ],
+  "flow_roles": {
+    "inbound": [
+      "public-source datasets",
+      "operator-supplied research data",
+      "reviewed observations"
+    ],
+    "outbound": [
+      "maps and GIS packages",
+      "model manifests",
+      "research reports",
+      "validated evidence hand-offs"
+    ],
+    "feedback": [
+      "validation findings",
+      "method or source corrections",
+      "versioned review outcomes"
+    ]
+  },
+  "governance": {
+    "deployment": "independent GitHub Pages workflow",
+    "shared_navigation": "discovery-only",
+    "cross_site_writes": "not enabled by navigation",
+    "secrets": "never commit credentials or tokens",
+    "approval": "required for public or social publication"
+  },
+  "validation": {
+    "status": "describe-per-module",
+    "scientific_validation": "must be documented per method; repository structure tests are not scientific validation"
+  }
+}
