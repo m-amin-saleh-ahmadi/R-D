@@ -89,4 +89,5 @@
 <script>
 (()=>{const q=document.getElementById('search'),cards=[...document.querySelectorAll('#catalog-items .item')],buttons=[...document.querySelectorAll('.filter')],empty=document.getElementById('empty');let category='all';function apply(){const term=q.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const matchCategory=category==='all'||card.dataset.cat===category;const matchText=!term||(card.innerText+' '+(card.dataset.search||'')).toLowerCase().includes(term);card.hidden=!(matchCategory&&matchText);if(!card.hidden)count++});empty.hidden=count!==0}q.addEventListener('input',apply);buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));apply()}));})();
 </script>
+<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-domain-explorer.js" defer></script>
 </body></html>
