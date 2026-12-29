@@ -17,7 +17,7 @@ function calculate(){try{const v=values();let lines=[];
 
 
 
-if(v.A<=0||v.R<=0||v.S<0||v.n<=0)throw Error("Area, hydraulic radius and roughness must be >0; slope must be ≥0.");const Q=(v.A*Math.pow(v.R,2/3)*Math.sqrt(v.S))/v.n;const vel=Q/v.A;lines=[["Discharge Q",fmt(Q)+" m³/s"],["Mean velocity v",fmt(vel)+" m/s"],["Hydraulic depth proxy A/T not computed","Provide top width for hydraulic depth."]];
+if(v.A<=0||v.R<=0||v.S<0||v.n<=0)throw Error("Area, hydraulic radius and roughness must be >0; slope must be ≥0.");const Q=(v.A*Math.pow(v.R,2/3)*Math.sqrt(v.S))/v.n;const vel=Q/v.A;lines=[["Discharge Q",fmt(Q)+" m³/s"],["Mean velocity v",fmt(vel)+" m/s"]];
 $("result").innerHTML=lines.map(([k,val])=>"<div><small>"+k+"</small><strong>"+val+"</strong></div>").join("");}catch(e){$("result").innerHTML='<span class="error">'+e.message.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+"</span>";}}
 $("calculate").addEventListener("click",calculate);$("reset").addEventListener("click",()=>{for(const [id,val] of Object.entries(defaults))$(id).value=val;$("result").innerHTML="<small>Example values restored. Select Calculate.</small>";});$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);$("copy-result").innerHTML="<small>URL copied.</small>";}catch(e){$("copy-result").innerHTML="<small>Select and copy the URL shown above.</small>";}});for(const id of Object.keys(defaults))$(id).addEventListener("keydown",e=>{if(e.key==="Enter")calculate();});})();
 </script></body></html>
