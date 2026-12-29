@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('dynamic-lab.html','utf8');
 const index=fs.readFileSync('index.html','utf8');
-assert.match(index,/masa-global-footer\\.js/,'R&D index must load the canonical global footer and learning stack');
+assert.match(index,/masa-global-footer\.js/,'R&D index must load the canonical global footer and learning stack');
 assert.match(html,/id="share"/,'R&D dataset sharing control missing');
 assert.match(html,/masa-federation-bridge\.js/,'R&D dataset explorer does not load federation bridge');
 assert.match(html,/sourceData=d/,'R&D dataset source snapshot is not retained');
