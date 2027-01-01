@@ -130,3 +130,22 @@ body :where(pre,code,.formula,.equation,.table-wrap,.table-responsive){max-width
  body :where(.card,.panel,.module,.tool-card,.feature-card,.workspace-card){padding:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* R&D domain layer · research evidence and reproducible methods */
+:root{--masa-domain-accent:#56cfc3;--masa-domain-soft:rgba(86,207,195,.11)}
+:where(.research-card,.research-module,.method-card,.dataset-card,.lab-card){
+  border:1px solid var(--masa-border-soft);border-radius:16px;
+  background:linear-gradient(145deg,rgba(18,47,65,.94),rgba(10,28,43,.96));
+}
+:where(.research-card,.dataset-card,.lab-card){padding:clamp(16px,2.2vw,24px)}
+:where(.research-card,.method-card,.dataset-card) h2,
+:where(.research-card,.method-card,.dataset-card) h3{line-height:1.35}
+:where(.research-card,.method-card,.dataset-card) :where(p,li){line-height:1.8}
+:where(.research-tag,.method-tag,.dataset-status){
+  display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(86,207,195,.3);
+  border-radius:999px;padding:4px 9px;background:var(--masa-domain-soft);color:#8de3d9;
+}
+:where(.equation,.formula,.method-equation){overflow-x:auto;max-width:100%;padding:12px;border-radius:10px;background:rgba(4,17,29,.55)}
+:where(.research-table,.dataset-table){width:100%;border-collapse:collapse}
+:where(.research-table,.dataset-table) :where(th,td){padding:10px 12px;border-bottom:1px solid var(--masa-border-soft);text-align:start}
